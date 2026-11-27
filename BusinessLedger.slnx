@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/BusinessLedger.Application/BusinessLedger.Application.csproj" />
+    <Project Path="src/BusinessLedger.Domain/BusinessLedger.Domain.csproj" />
+    <Project Path="src/BusinessLedger.Infrastructure/BusinessLedger.Infrastructure.csproj" />
+    <Project Path="src/BusinessLedger/BusinessLedger.API.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BusinessLedger.API.Tests/BusinessLedger.API.Tests.csproj" />
+    <Project Path="tests/BusinessLedger.Application.Tests/BusinessLedger.Application.Tests.csproj" />
+  </Folder>
+</Solution>

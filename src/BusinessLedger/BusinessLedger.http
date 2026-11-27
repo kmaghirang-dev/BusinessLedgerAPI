@@ -1,0 +1,6 @@
+@BusinessLedger_HostAddress = http://localhost:5138
+
+GET {{BusinessLedger_HostAddress}}/
+Accept: application/json
+
+###
