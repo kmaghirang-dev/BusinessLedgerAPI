@@ -12,6 +12,7 @@ namespace BusinessLedger.Domain.Entities
         [Key]
         public Guid DropDownDetailId { get; set; }
         public Guid DropDownCategoryId { get; set; }
+        public Guid? ParentDropDownDetailId { get; set; }
         [MaxLength(100)]
         public string Code { get; set; } = string.Empty;
         [MaxLength(100)]
@@ -24,6 +25,7 @@ namespace BusinessLedger.Domain.Entities
         public DateTime DateUpdated { get; set; }
         public bool IsActive { get; set; }
         public DropDownCategory? DropDownCategory { get; set; }
+        public DropDownDetail? ParentDropDownDetail { get; set; }
         public List<MediaLibrary>? MediaLibraryCategory { get; set; }
         public List<MediaLibrary>? MediaLibraryStatus { get; set; }
     }

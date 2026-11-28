@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
 using BusinessLedger.Application.DropDownDetails.Commands.DeleteById;
+using BusinessLedger.Domain.Constants;
 using BusinessLedger.Domain.Exceptions;
 using BusinessLedger.Domain.Repositories;
 using System;
@@ -28,6 +29,11 @@ namespace BusinessLedger.Application.DropDownDetails.Commands.Toggle
             if (data == null) throw new NotFoundException(nameof(DropDownCategory), categoryId.ToString());
 
             var details = data.DropDownDetails?.FirstOrDefault(x => x.DropDownDetailId == detailId);
+
+            if (details == null) throw new NotFoundException(nameof(DropDownDetails), detailId.ToString());
+
+            if (!request.IsActive && DropDownCategoryValues.LockedDetailCategories.Contains(data.Value))
+                throw new BadRequestException($"Values of {data.Value} are used by report calculations and cannot be disabled.");
 
             mapper.Map(request, details);
 

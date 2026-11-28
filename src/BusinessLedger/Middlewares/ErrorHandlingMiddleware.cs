@@ -19,6 +19,12 @@ namespace BusinessLedger.API.Middlewares
                 await context.Response.WriteAsync(notFound.Message);
                 logger.LogWarning(notFound.Message);
             }
+            catch (BadRequestException badRequest)
+            {
+                context.Response.StatusCode = 400;
+                await context.Response.WriteAsync(badRequest.Message);
+                logger.LogWarning("Bad request: {message}", badRequest.Message);
+            }
             catch (ForbidException)
             {
                 context.Response.StatusCode = 403;

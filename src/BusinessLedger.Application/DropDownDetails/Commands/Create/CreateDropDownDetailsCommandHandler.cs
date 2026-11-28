@@ -23,6 +23,8 @@ namespace BusinessLedger.Application.DropDownDetails.Commands.Create
 
             if (data == null) throw new NotFoundException(nameof(dropDownCategoryId), dropDownCategoryId.ToString());
 
+            await DropDownDetailParentRule.EnsureValidAsync(data, request.ParentDropDownDetailId, detailsRepository);
+
             var dropDownDetails = mapper.Map<Domain.Entities.DropDownDetail>(request);
 
             await detailsRepository.CreateAsync(dropDownDetails);

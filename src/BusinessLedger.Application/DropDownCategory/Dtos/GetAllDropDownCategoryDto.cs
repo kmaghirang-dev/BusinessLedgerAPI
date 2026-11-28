@@ -4,6 +4,7 @@
     {
         public Guid DropDownCategoryId { get; set; }
         public string Value { get; set; } = string.Empty;
+        public Guid? ParentDropDownCategoryId { get; set; }
         public string CreatedBy { get; set; } = string.Empty;
         public string DateCreated { get; set; } = string.Empty;
         public string UpdatedBy { get; set; } = string.Empty;

@@ -10,6 +10,7 @@ namespace BusinessLedger.Application.DropDownDetails.Dtos
     {
         public Guid DropDownDetailId { get; set; }
         public Guid DropDownCategoryId { get; set; }
+        public Guid? ParentDropDownDetailId { get; set; }
         public string Code { get; set; } = string.Empty;
         public string DisplayValue { get; set; } = string.Empty;
         public string CreatedBy { get; set; } = string.Empty;

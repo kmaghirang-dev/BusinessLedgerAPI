@@ -11,6 +11,7 @@ namespace BusinessLedger.Application.DropDownCategory.Commands.Update
     {
         public Guid DropDownCategoryId { get; set; }
         public string Value { get; set; } = string.Empty;
+        public Guid? ParentDropDownCategoryId { get; set; }
         public string UpdatedBy { get; set; } = string.Empty;
     }
 }

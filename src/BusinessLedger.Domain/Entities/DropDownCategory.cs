@@ -13,6 +13,7 @@ namespace BusinessLedger.Domain.Entities
         public Guid DropDownCategoryId { get; set; }
         [MaxLength(100)]
         public string Value { get; set; } = string.Empty;
+        public Guid? ParentDropDownCategoryId { get; set; }
         [MaxLength(100)]
         public string CreatedBy { get; set; } = string.Empty;
         public DateTime DateCreated { get; set; }
@@ -20,6 +21,7 @@ namespace BusinessLedger.Domain.Entities
         public string UpdatedBy { get; set; } = string.Empty;
         public DateTime DateUpdated { get; set; }
         public bool IsActive { get; set; }
+        public DropDownCategory? ParentDropDownCategory { get; set; }
         public List<DropDownDetail>? DropDownDetails { get; set; }
     }
 }

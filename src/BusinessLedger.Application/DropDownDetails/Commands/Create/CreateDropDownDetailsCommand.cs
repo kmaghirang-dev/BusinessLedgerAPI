@@ -10,6 +10,7 @@ namespace BusinessLedger.Application.DropDownDetails.Commands.Create
     public class CreateDropDownDetailsCommand : IRequest<Guid>
     {
         public Guid DropDownCategoryId { get; set; }
+        public Guid? ParentDropDownDetailId { get; set; }
         public string Code { get; set; } = string.Empty;
         public string DisplayValue { get; set; } = string.Empty;
         public string CreatedBy { get; set; } = string.Empty;

@@ -52,6 +52,8 @@ namespace BusinessLedger.Infrastructure.Extensions
             services.AddScoped<IProjectsRepository, ProjectsRepository>();
             services.AddScoped<IErrorLogRepository, ErrorLogRepository>();
             services.AddScoped<IMediaLibraryRepository, MediaLibraryRepository>();
+            services.AddScoped<IBusinessRecordsRepository, BusinessRecordsRepository>();
+            services.AddScoped<ITransactionsRepository, TransactionsRepository>();
 
             // External APIs — inject IApiConnector to call absolute URLs. An API with its own base address and timeout
             // registers a named HttpClient and wraps it in an ApiConnector, for example:
@@ -69,6 +71,7 @@ namespace BusinessLedger.Infrastructure.Extensions
 
             services.AddScoped<IAuthorizationHandler, MinimumAgeRequirementHandler>();
             services.AddScoped<IProjectAuthorizationService, ProjectAuthorizationService>();
+            services.AddScoped<ILedgerAuthorizationService, LedgerAuthorizationService>();
 
             // Encryption — key is a base64 32-byte value, kept in user secrets (Encryption:Key)
             var encryptionKey = configuration["Encryption:Key"] ??

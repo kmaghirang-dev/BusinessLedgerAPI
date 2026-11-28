@@ -15,7 +15,9 @@ namespace BusinessLedger.Application.DropDownDetails.Queries.GetAllByCategoryVal
             var data = await repository.GetByValueAsync(value);
             if (data == null || !data.IsActive) throw new NotFoundException(nameof(DropDownCategory), value);
 
-            var detailsList = data.DropDownDetails?.Where(x => x.IsActive).ToList();
+            var detailsList = data.DropDownDetails?
+                .Where(x => x.IsActive && (request.ParentDropDownDetailId == null || x.ParentDropDownDetailId == request.ParentDropDownDetailId))
+                .ToList();
 
             var result = mapper.Map<IEnumerable<GetAllDropDownDetailsDto>>(detailsList);
 

@@ -40,9 +40,9 @@ namespace BusinessLedger.API.Controllers
         }
 
         [HttpGet("~/api/dropdown/details/{category}")]
-        public async Task<IActionResult> GetAllByCategory(string category)
+        public async Task<IActionResult> GetAllByCategory(string category, [FromQuery] Guid? parentId)
         {
-            var data = await mediator.Send(new GetDropDownDetailsByCategoryValueQuery(category));
+            var data = await mediator.Send(new GetDropDownDetailsByCategoryValueQuery(category) { ParentDropDownDetailId = parentId });
             return Ok(data);
         }
 

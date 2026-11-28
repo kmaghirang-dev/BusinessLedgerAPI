@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MediatR;
 using Microsoft.Extensions.Logging;
+using BusinessLedger.Domain.Constants;
 using BusinessLedger.Domain.Exceptions;
 using BusinessLedger.Domain.Repositories;
 using System;
@@ -22,6 +23,8 @@ namespace BusinessLedger.Application.DropDownDetails.Commands.DeleteAllByCategor
             var id = request.Id;
             var data = await categoryRepository.GetByIdAsync(id);
             if (data == null) throw new NotFoundException(nameof(DropDownCategory), id.ToString());
+            if (DropDownCategoryValues.LockedDetailCategories.Contains(data.Value))
+                throw new BadRequestException($"Values of {data.Value} are used by report calculations and cannot be deleted.");
             await detailsRepository.DeleteAsync(data.DropDownDetails ?? Enumerable.Empty<Domain.Entities.DropDownDetail>());
         }
     }

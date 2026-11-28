@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
 using BusinessLedger.Application.DropDownDetails.Commands.DeleteAllByCategory;
+using BusinessLedger.Domain.Constants;
 using BusinessLedger.Domain.Exceptions;
 using BusinessLedger.Domain.Repositories;
 using System;
@@ -30,6 +31,9 @@ namespace BusinessLedger.Application.DropDownDetails.Commands.DeleteById
             var details = data.DropDownDetails?.Where(x => x.DropDownDetailId == detailId).ToList();
 
             if (details == null || !details.Any()) throw new NotFoundException(nameof(DropDownDetails), detailId.ToString());
+
+            if (DropDownCategoryValues.LockedDetailCategories.Contains(data.Value))
+                throw new BadRequestException($"Values of {data.Value} are used by report calculations and cannot be deleted.");
 
             await detailsRepository.DeleteAsync(details);
         }
